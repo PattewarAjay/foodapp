@@ -1,0 +1,63 @@
+{
+  "title": "Spicy Bites",
+  "imageUrl": "https://example.com/images/spicy-bites.jpg",
+  "foods": [
+    "Paneer Tikka",
+    "Chicken Biryani",
+    "Veg Burger",
+    "Mango Lassi"
+  ],
+  "time": "10:00 AM - 10:00 PM",
+  "pickup": true,
+  "delivery": true,
+  "isopen": true,
+  "logoUrl": "https://example.com/logos/spicy-bites-logo.png",
+  "rating": 4.3,
+  "ratingcount": "254",
+  "code": "SB001",
+  "coords": {
+    "id": "loc123",
+    "latitude": 19.0760,
+    "latitudeDelta": 0.01,
+    "longitude": 72.8777,
+    "longitudeDelta": 0.01,
+    "address": "123 Food Street, Mumbai, India",
+    "title": "Spicy Bites Mumbai"
+  }
+}
+
+{
+  "titel": "Mama's Kitchen",
+  "imageUrl": "https://example.com/images/mamas-kitchen.jpg",
+  "foods": [
+    {
+      "name": "Spaghetti Bolognese",
+      "price": 12.99
+    },
+    {
+      "name": "Grilled Chicken Salad",
+      "price": 10.49
+    },
+    {
+      "name": "Vegetarian Pizza",
+      "price": 11.99
+    }
+  ],
+  "time": "10:00 AM - 10:00 PM",
+  "pickup": "true",
+  "delivery": "true",
+  "isopen": "true",
+  "logoUrl": "https://example.com/logos/mamas-kitchen-logo.png",
+  "rating": "4.5",
+  "ratingcount": "234",
+  "code": "MK2025",
+  "coords": {
+    "id": "location-001",
+    "latitude": "40.712776",
+    "latitudeDelta": "0.005",
+    "longitude": "-74.005974",
+    "longitudeDelta": "0.005",
+    "address": "123 Main St, New York, NY 10001",
+    "title": "Mama's Kitchen NYC"
+  }
+}

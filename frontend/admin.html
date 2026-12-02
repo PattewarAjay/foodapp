@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - FoodApp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="  bg-gray-700 font-sans"> 
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#1f2937] text-white flex flex-col p-6 space-y-4 shadow-lg">
+      <h2 class="text-2xl heading-font text-orange-400 mb-8">🍔 Admin Panel</h2>
+      <nav class="flex-1 space-y-4">
+        <a href="admin.html" class="block hover:bg-yellow-500 rounded px-4 py-2 font-semibold">Dashboard</a>
+        <a href="#categories" class="block hover:bg-yellow-500 rounded px-4 py-2 font-semibold">Manage Categories</a>
+        <a href="#restaurants" class="block hover:bg-yellow-500 rounded px-4 py-2 font-semibold">Manage Restaurants</a>
+        <a href="index.html" class="block hover:bg-yellow-500 rounded px-4 py-2 font-semibold">Go to Home</a>
+      </nav>
+      <button onclick="logout()" class="bg-red-500 hover:bg-red-600 mt-auto px-4 py-2 rounded text-white font-semibold">
+        Logout
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-6 space-y-10">
+      <h1 class="text-3xl heading-font text-yellow-400 mb-4">Welcome Admin 👋</h1>
+      <p class="text-sm text-gray-400 mb-6">Logged in as: <span id="adminName" class="font-semibold text-orange-400">Admin</span></p>
+
+      <!-- Category Management -->
+      <section id="categories" class="bg-[#1f2937] p-6 rounded-xl border border-gray-700">
+        <h2 class="text-2xl font-semibold mb-4 text-yellow-400 heading-font">📂 Category Management</h2>
+        <div class="mb-4 flex gap-4 flex-wrap">
+          <input type="text" id="category-title" placeholder="Category Title" class="border p-2 rounded bg-gray-700 w-full sm:w-1/2 text-white">
+<input type="text" id="category-image" placeholder="Image URL" class="border p-2 rounded bg-gray-700 w-full sm:w-1/2 text-white">
+          <button onclick="createCategory()" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded">Add</button>
+        </div>
+        <ul id="category-list" class="space-y-2 bg-gray-700"></ul>
+      </section>
+
+      <!-- Restaurant Management -->
+      <section id="restaurants" class="bg-[#1f2937] p-6 rounded-xl border border-gray-700">
+        <h2 class="text-2xl font-semibold mb-4 text-yellow-400 heading-font">🏪 Restaurant Management</h2>
+        <div class="mb-4 flex flex-wrap gap-4">
+          <input type="text" id="resto-title" placeholder="Title" class="border p-2 rounded bg-gray-700 text-white w-full sm:w-1/3">
+<input type="text" id="resto-image" placeholder="Image URL" class="border p-2 rounded bg-gray-700 text-white w-full sm:w-1/3">
+<input type="text" id="resto-time" placeholder="Time (e.g. 30 mins)" class="border p-2 rounded bg-gray-700 text-white w-full sm:w-1/4">
+
+          <button onclick="createRestaurant()" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded">Add</button>
+        </div>
+        <ul id="resto-list" class="space-y-2"></ul>
+      </section>
+
+      <!-- Food Management -->
+       <section id="food-management" class="bg-[#1f2937] p-6 rounded-xl border border-gray-700">
+        <h2 class="text-2xl font-semibold mb-4 text-yellow-400 heading-font">🍽️ Add Food Item</h2>
+        <div class="mb-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <input type="text" id="food-name" placeholder="Title *" class="border p-2 rounded bg-gray-700 text-white">
+<input type="text" id="food-description" placeholder="Description *" class="border p-2 rounded bg-gray-700 text-white">
+<input type="text" id="food-image" placeholder="Image URL" class="border p-2 rounded bg-gray-700 text-white">
+<input type="number" id="food-price" placeholder="Price *" class="border p-2 rounded bg-gray-700 text-white">
+<input type="text" id="food-tag" placeholder="Tags" class="border p-2 rounded bg-gray-700 text-white">
+<input type="text" id="food-category" placeholder="Category" class="border p-2 rounded bg-gray-700 text-white">
+<input type="text" id="food-code" placeholder="Code (optional)" class="border p-2 rounded bg-gray-700 text-white">
+<input type="number" id="food-rating" placeholder="Rating (1-5)" class="border p-2 rounded bg-gray-700 text-white">
+
+          <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" id="food-available" class="form-checkbox"> Available
+          </label>
+          <select id="food-restaurant" class="border p-2 bg-gray-700 rounded col-span-1 sm:col-span-2">
+            <option disabled selected>-- Select Restaurant --</option>
+          </select>
+        </div>
+        <button onclick="createFood()" class="bg-orange-500 hover:bg-orange-600 text-black px-6 py-2 rounded">Add Food</button>
+        <div class="mt-6">
+          <h3 class="text-xl text-yellow-300 mb-2">🗑️ Delete Food Item</h3>
+          <input type="text" id="delete-food-id" placeholder="Enter Food ID to Delete" class="border p-2 rounded bg-gray-700 text-white mr-2">
+          <button onclick="deleteFood()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">Delete</button>
+        </div>
+        <div class="mt-6">
+          <h3 class="text-xl text-yellow-300 mb-4">🍱 Existing Food Items</h3>
+          <div id="food-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token");
+
+    const logout = () => {
+      localStorage.removeItem("token");
+      window.location.href = "login.html";
+    };
+
+    // ------------------ CATEGORY CRUD ------------------
+
+    async function fetchCategories() {
+      const res = await fetch("http://localhost:3000/api/v1/category/getcategorys");
+      const data = await res.json();
+      const list = document.getElementById("category-list");
+      list.innerHTML = "";
+      data.categorys.forEach(cat => {
+        const item = document.createElement("li");
+        item.className = "flex justify-between items-center bg-gray-700 p-2 rounded border";
+        item.innerHTML = `
+          <input class="border px-2 py-1 bg-gray-700 rounded mr-2 w-1/2" value="${cat.title}" onchange="updateCategory('${cat._id}', this.value)">
+          <img src="${cat.imageUrl}" class="h-10 w-10 object-cover rounded-full" />
+          <button onclick="deleteCategory('${cat._id}')" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded">Delete</button>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    async function createCategory() {
+      const title = document.getElementById("category-title").value;
+      const imageUrl = document.getElementById("category-image").value;
+      await fetch("http://localhost:3000/api/v1/category/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: JSON.stringify({ title, imageUrl })
+      });
+      fetchCategories();
+    }
+
+    async function updateCategory(id, title) {
+      await fetch(`http://localhost:3000/api/v1/category/updatecategory/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: JSON.stringify({ title })
+      });
+    }
+
+    async function deleteCategory(id) {
+      await fetch(`http://localhost:3000/api/v1/category/delete/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: "Bearer " + token }
+      });
+      fetchCategories();
+    }
+
+    // ------------------ RESTAURANT CRUD ------------------
+
+    async function fetchRestaurants() {
+  const res = await fetch("http://localhost:3000/api/v1/resturant/getResturant");
+  const data = await res.json();
+  const list = document.getElementById("resto-list");
+  list.innerHTML = "";
+
+  const dropdown = document.getElementById("food-restaurant");
+  if (dropdown) {
+    dropdown.innerHTML = '<option disabled selected>-- Select Restaurant --</option>';
+  }
+
+  data.resturants.forEach(rest => {
+    // Populate restaurant dropdown
+    if (dropdown) {
+      const option = document.createElement("option");
+      option.value = rest._id;
+      option.innerText = rest.titel;
+      dropdown.appendChild(option);
+    }
+
+    // Render restaurants in admin
+    const item = document.createElement("li");
+    item.className = "flex justify-between items-center bg-gray-700 p-2 rounded border";
+    item.innerHTML = `
+      <input class="border px-2 py-1 rounded bg-gray-700 w-1/2" value="${rest.titel}" onchange="updateRestaurant('${rest._id}', this.value)">
+      <img src="${rest.imageUrl}" class="h-10 w-10 object-cover rounded-full" />
+      <button onclick="deleteRestaurant('${rest._id}')" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded">Delete</button>
+    `;
+    list.appendChild(item);
+  });
+}
+
+
+
+async function createFood() {
+  const title = document.getElementById("food-name").value;
+  const description = document.getElementById("food-description").value;
+  const price = document.getElementById("food-price").value;
+  const imageUrl = document.getElementById("food-image").value;
+  const foodTags = document.getElementById("food-tag").value;
+  const category = document.getElementById("food-category").value;
+  const isAvailable = document.getElementById("food-available").checked;
+  const code = document.getElementById("food-code").value;
+  const rating = document.getElementById("food-rating").value;
+  const resturant = document.getElementById("food-restaurant").value;
+
+  if (!title || !description || !price || !resturant) {
+    alert("Please fill in all required fields.");
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:3000/api/v1/food/create", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + localStorage.getItem("token")
+      },
+      body: JSON.stringify({
+        title,
+        description,
+        imageUrl,
+        price,
+        foodTags,
+        category,
+        isAvailable,
+        code,
+        rating,
+        resturant
+      })
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      alert("✅ Food item created successfully!");
+      // Clear form
+      document.querySelectorAll("#food-management input").forEach(input => input.value = "");
+      document.getElementById("food-available").checked = false;
+    } else {
+      alert("❌ Error: " + data.message);
+    }
+  } catch (error) {
+    console.error("Create food error:", error);
+    alert("❌ Something went wrong!");
+  }
+}
+
+async function deleteFood() {
+      const id = document.getElementById("delete-food-id").value.trim();
+      if (!id) return alert("❗ Please enter a food ID.");
+      try {
+        const res = await fetch(`http://localhost:3000/api/v1/food/delete/${id}`, {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert("✅ Food item deleted successfully.");
+          document.getElementById("delete-food-id").value = "";
+          fetchFoods();
+        } else {
+          alert("❌ Error: " + data.message);
+        }
+      } catch (err) {
+        console.error("Delete food error", err);
+        alert("❌ Something went wrong!");
+      }
+    }
+
+    async function fetchFoods() {
+      try {
+        const res = await fetch("http://localhost:3000/api/v1/food", {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+        const data = await res.json();
+        const foodList = document.getElementById("food-list");
+        foodList.innerHTML = "";
+        data.foods.forEach(food => {
+          foodList.innerHTML += `
+            <div class="bg-[#1f2937] rounded-xl shadow-md border border-gray-700 p-4">
+              <img src="${food.imageUrl}" alt="${food.title}" class="w-full h-40 object-cover rounded-lg mb-3">
+              <h3 class="text-lg font-semibold text-yellow-300">${food.title}</h3>
+              <p class="text-sm text-gray-400">${food.description}</p>
+              <p class="text-md font-bold mt-2 text-green-400">₹${food.price}</p>
+              <button onclick='deleteFoodById("${food._id}")' class="mt-3 bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition font-medium w-full">Delete</button>
+            </div>
+          `;
+        });
+      } catch (err) {
+        console.error("Fetch foods error", err);
+      }
+    }
+
+    async function deleteFoodById(id) {
+      document.getElementById("delete-food-id").value = id;
+      deleteFood();
+    }
+
+    window.onload = fetchFoods;
+
+
+
+
+    async function createRestaurant() {
+      const titel = document.getElementById("resto-title").value;
+      const imageUrl = document.getElementById("resto-image").value;
+      const time = document.getElementById("resto-time").value;
+      const coords = { latitude: 0, longitude: 0, address: "dummy address", title: "dummy title" };
+
+      await fetch("http://localhost:3000/api/v1/resturant/createResturant", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: JSON.stringify({ titel, imageUrl, time, coords })
+      });
+      fetchRestaurants();
+    }
+
+    async function updateRestaurant(id, titel) {
+      await fetch(`http://localhost:3000/api/v1/resturant/get/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: JSON.stringify({ titel })
+      });
+    }
+
+    async function deleteRestaurant(id) {
+      await fetch(`http://localhost:3000/api/v1/resturant/delete/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: "Bearer " + token }
+      });
+      fetchRestaurants();
+    }
+
+    // ------------------ INIT ------------------
+    fetchCategories();
+    fetchRestaurants();
+  </script>
+  <script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      alert("Unauthorized access. Please log in.");
+      window.location.href = "login.html";
+      return;
+    }
+
+    try {
+      const res = await fetch("http://localhost:3000/api/v1/user/getuser", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json"
+        }
+      });
+
+      const data = await res.json();
+
+      // Debugging: check what's returned
+      console.log("Fetched User:", data.user);
+
+      if (!data.success || data.user.usertype !== "admin") {
+        alert("Access denied. Admins only.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      // Admin access granted
+      document.getElementById("adminName").innerText = data.user.username;
+
+    } catch (err) {
+      console.error("Error verifying admin access", err);
+      alert("Something went wrong. Redirecting...");
+      window.location.href = "login.html";
+    }
+  });
+</script>
+
+
+</body>
+</html>

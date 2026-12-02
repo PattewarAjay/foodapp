@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auth - FoodApp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .heading-font {
+      font-family: 'Playfair Display', serif;
+    }
+  </style>
+</head>
+<body class="bg-[#111827] min-h-screen flex items-center justify-center text-white px-4">
+  <div class="bg-[#1f2937] shadow-xl rounded-2xl p-8 w-full max-w-md border border-gray-700">
+    <!-- Login Form -->
+    <div id="login-form-section">
+      <h2 class="text-3xl font-bold mb-6 text-center text-yellow-400 heading-font">Login to FoodApp</h2>
+      <form id="login-form" action="">
+        <input type="email" id="email" placeholder="Email" required
+          class="w-full mb-4 px-4 py-2 rounded bg-[#111827] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"/>
+        <input type="password" id="password" placeholder="Password" required
+          class="w-full mb-4 px-4 py-2 rounded bg-[#111827] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"/>
+        <button type="submit"
+          class="bg-yellow-400 hover:bg-yellow-300 text-black font-semibold px-4 py-2 rounded w-full transition">
+          Login
+        </button>
+        <p class="text-sm text-gray-300 hover:text-yellow-300 mt-2 text-center">
+          <a href="reset.html">Forgot Password?</a>
+        </p>
+      </form>
+      <p class="mt-6 text-center text-sm text-gray-400">
+        Don’t have an account?
+        <button onclick="toggleForm()" class="text-yellow-400 hover:text-yellow-300 font-medium">Register</button>
+      </p>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-form-section" class="hidden">
+      <h2 class="text-3xl font-bold mb-6 text-center text-yellow-400 heading-font">Register for FoodApp</h2>
+      <form id="register-form">
+        <input type="text" id="r-username" placeholder="Username" required
+          class="w-full mb-3 px-4 py-2 rounded bg-[#111827] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"/>
+        <input type="email" id="r-email" placeholder="Email" required
+          class="w-full mb-3 px-4 py-2 rounded bg-[#111827] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"/>
+        <input type="password" id="r-password" placeholder="Password" required
+          class="w-full mb-3 px-4 py-2 rounded bg-[#111827] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"/>
+        <input type="text" id="r-phone" placeholder="Phone" required
+          class="w-full mb-3 px-4 py-2 rounded bg-[#111827] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"/>
+        <input type="text" id="r-address" placeholder="Address" required
+          class="w-full mb-3 px-4 py-2 rounded bg-[#111827] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"/>
+        <input type="text" id="r-answer" placeholder="Security Answer" required
+          class="w-full mb-4 px-4 py-2 rounded bg-[#111827] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"/>
+        <button type="submit"
+          class="bg-yellow-400 hover:bg-yellow-300 text-black font-semibold px-4 py-2 rounded w-full transition">
+          Register
+        </button>
+      </form>
+      <p class="mt-6 text-center text-sm text-gray-400">
+        Already have an account?
+        <button onclick="toggleForm()" class="text-yellow-400 hover:text-yellow-300 font-medium">Login</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const toggleForm = () => {
+      document.getElementById('login-form-section').classList.toggle('hidden');
+      document.getElementById('register-form-section').classList.toggle('hidden');
+    };
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      const res = await fetch('http://localhost:3000/api/v1/auth/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        localStorage.setItem('token', data.token);
+        alert('Login successful!');
+        window.location.href = 'index.html';
+      } else {
+        alert(data.message || 'Login failed.');
+      }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const userData = {
+        username: document.getElementById('r-username').value,
+        email: document.getElementById('r-email').value,
+        password: document.getElementById('r-password').value,
+        phone: document.getElementById('r-phone').value,
+        address: document.getElementById('r-address').value,
+        answer: document.getElementById('r-answer').value
+      };
+
+      const res = await fetch('http://localhost:3000/api/v1/auth/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(userData)
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        alert('Registration successful! Please log in.');
+        toggleForm();
+      } else {
+        alert(data.message || 'Registration failed.');
+      }
+    });
+  </script>
+</body>
+</html>
